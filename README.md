@@ -86,6 +86,18 @@ First and last length bins for each series (from `compare.csv`, which has all te
 <tr><td>Theta (θ)</td><td>30.27</td><td>30.27</td><td>26.75</td><td>26.75</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published point that the generator reproduces. Black `+`: the generated value, at the point's own length-bin position (`python make_overlays.py`). All 90 points are reproduced, so there are no grey rings.
+
+![Figure 5: 90 of 90 points reproduced](overlays/figure_5_overlay.png)
+
+Figure 5 of Abir et al. 2025 (CC BY-NC 4.0), with markers added.
+
+![Figure 5, first four length bins, close-up](overlays/figure_5_zoom_low_series.png)
+
+Close-up of Figure 5 of Abir et al. 2025 (CC BY-NC 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. **Offsets are integers.** For all 90 points, (value - 9u + 4.5) is within 0.0051 of an integer (up to 0.005 is expected from two-decimal rounding). An arbitrary offset would do so with probability about 0.01 per point.
@@ -170,7 +182,8 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates the 90 values (NumPy only), compares them, writes `compare.csv`, exits non-zero on a mismatch |
 | `compare.csv` | published, generated and diff for every value |
 | `checks.py` | the supporting observations |
-| `requirements.txt` | `numpy` |
+| `make_overlays.py`, `overlays/` | draws the red rings and black `+` markers on Figure 5 of the article PDF (needs PyMuPDF, NumPy, matplotlib); writes `overlays/*.png` and `figure5_points_xy.csv` (page position of each point) |
+| `requirements.txt` | `numpy`, `pymupdf`, `matplotlib` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
 ## Run
@@ -179,6 +192,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
